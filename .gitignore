@@ -11,3 +11,6 @@ TrendPulse Pitch Deck - Revised.pptx
 .DS_Store
 Thumbs.db
 *.log
+
+# Generated social share images (kept locally)
+share/
