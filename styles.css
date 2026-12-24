@@ -239,7 +239,7 @@ button { cursor: pointer; }
 }
 .wheel { animation: wheelSpin 1.1s linear infinite; transform-box: fill-box; transform-origin: center; }
 .wheel-back { animation-delay: .1s; }
-@keyframes wheelSpin { to { rotate: 360deg; } }
+@keyframes wheelSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .wave-arm { transform-origin: 185px 62px; animation: waveArm 1.6s ease-in-out infinite alternate; }
 @keyframes waveArm { from { transform: rotate(-8deg); } to { transform: rotate(18deg); } }
 .headlight-glow { animation: pulseGlow 1.4s ease-in-out infinite; }

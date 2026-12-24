@@ -161,21 +161,25 @@
             <rect x="140" y="138" width="58" height="5" rx="2" fill="#ffd66b" opacity=".8"/>
             <text x="169" y="142" text-anchor="middle" font-size="4.4" fill="#2b1c05" font-family="Poppins, sans-serif" font-weight="700">DESI SANTA</text>
 
-            <!-- wheels -->
-            <g class="wheel wheel-back" transform="translate(98 138)">
-              <circle r="23" fill="#0d1512" stroke="#d8a52a" stroke-width="4"/>
-              <circle r="10" fill="#d8a52a"/>
-              <g stroke="#f5e6b8" stroke-width="3" stroke-linecap="round">
-                <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
-                <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="11" y1="-11" x2="-11" y2="11"/>
+            <!-- wheels (outer <g> places the wheel, inner .wheel spins in place) -->
+            <g transform="translate(98 138)">
+              <g class="wheel wheel-back">
+                <circle r="23" fill="#0d1512" stroke="#d8a52a" stroke-width="4"/>
+                <circle r="10" fill="#d8a52a"/>
+                <g stroke="#f5e6b8" stroke-width="3" stroke-linecap="round">
+                  <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
+                  <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="11" y1="-11" x2="-11" y2="11"/>
+                </g>
               </g>
             </g>
-            <g class="wheel wheel-front" transform="translate(240 138)">
-              <circle r="23" fill="#0d1512" stroke="#d8a52a" stroke-width="4"/>
-              <circle r="10" fill="#d8a52a"/>
-              <g stroke="#f5e6b8" stroke-width="3" stroke-linecap="round">
-                <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
-                <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="11" y1="-11" x2="-11" y2="11"/>
+            <g transform="translate(240 138)">
+              <g class="wheel wheel-front">
+                <circle r="23" fill="#0d1512" stroke="#d8a52a" stroke-width="4"/>
+                <circle r="10" fill="#d8a52a"/>
+                <g stroke="#f5e6b8" stroke-width="3" stroke-linecap="round">
+                  <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
+                  <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="11" y1="-11" x2="-11" y2="11"/>
+                </g>
               </g>
             </g>
 
