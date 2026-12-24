@@ -1,0 +1,9 @@
+{
+  "name": "desi-christmas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Very Desi Christmas — interactive holiday story by Akash Kumar Singh",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}

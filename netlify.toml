@@ -1,0 +1,4 @@
+# Netlify Functions v2 — live wish wall API at /api/wishes
+# (The function stores notes in Netlify Blobs; no build step needed.)
+[functions]
+  directory = "netlify/functions"

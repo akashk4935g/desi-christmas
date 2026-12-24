@@ -14,3 +14,6 @@ Thumbs.db
 
 # Generated social share images (kept locally)
 share/
+
+# Node dependencies (Netlify installs these at deploy time)
+node_modules/

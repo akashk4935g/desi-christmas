@@ -584,7 +584,7 @@
         <header class="chapter-head" data-reveal>
           <span class="chapter-tag"><i>04</i> Secret Santa Mailbox</span>
           <h2>The Desi <span class="grad-text">Roast &amp; Compliment</span> Box 💌</h2>
-          <p>Full of aunties who roast you with love and cousins who compliment you sarcastically. Drop your own note into the box — anonymous or signed, savage or sweet.</p>
+          <p>Full of aunties who roast you with love and cousins who compliment you sarcastically. Drop your own note, compliment or Christmas wish into the box — it lands on the live wish wall for everyone to see.</p>
         </header>
 
         <div class="roast-layout">
@@ -595,15 +595,22 @@
               <div class="mailbox-post"></div>
             </div>
             <label for="roastFrom">Who's sending?</label>
-            <input id="roastFrom" type="text" maxlength="26" placeholder="Sharma Aunty / Anonymous" />
-            <label for="roastText">Your roast or compliment</label>
+            <input id="roastFrom" type="text" maxlength="26" placeholder="Sharma Aunty / Anonymous" autocomplete="off" />
+            <label for="roastText">Your roast, compliment or wish</label>
             <textarea id="roastText" rows="3" maxlength="170" placeholder="Beta, you're so sweet… mostly to the Gulab Jamun." required></textarea>
             <button class="btn btn-gold btn-wide" type="submit"><span>Drop it in the box</span><span>💌</span></button>
-            <p class="microcopy">Tips: Hinglish works best. So does brutal honesty.</p>
+            <p class="microcopy">Your note goes live on the wall for everyone. Hinglish works best — so does brutal honesty.</p>
           </form>
 
-          <div class="roast-wall" id="roastWall" data-reveal="right" aria-live="polite">
-            <!-- cards injected by JS -->
+          <div class="roast-side" data-reveal="right">
+            <div class="roast-wall-head">
+              <span class="roast-wall-label">The Live Wish Wall</span>
+              <span class="roast-wall-status" id="roastStatus" aria-live="polite">Syncing the wall…</span>
+            </div>
+            <div class="roast-wall" id="roastWall" aria-live="polite">
+              <!-- seed notes + live wishes injected by JS -->
+            </div>
+            <button class="btn btn-glass btn-wide roast-more" id="roastMore" type="button" hidden></button>
           </div>
         </div>
       </div>
