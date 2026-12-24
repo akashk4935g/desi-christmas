@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#04130e" />
+  <title>A Very Desi Christmas ✨ | An Interactive Holiday Story by Akash Kumar Singh</title>
+  <meta name="description" content="A cinematic, scrollable Desi Christmas experience — scan your Nice List, vote in family polls, sip Santa's chai, make desi memes & render your own animated Christmas reel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ambient background -->
+  <div class="page-bg" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="grain"></div>
+  </div>
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- scroll progress -->
+  <div class="scroll-progress"><span id="progressBar"></span></div>
+
+  <!-- header -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#hero" aria-label="Desi Xmas home">
+      <span class="brand-star">✦</span>
+      <span class="brand-word">Desi<em>Xmas</em></span>
+      <span class="brand-tag">'26</span>
+    </a>
+
+    <nav class="dot-nav" aria-label="Story chapters">
+      <a href="#hero" data-dot data-label="Home" class="dot is-active"></a>
+      <a href="#scanner" data-dot data-label="Nice List" class="dot"></a>
+      <a href="#poll" data-dot data-label="Family Poll" class="dot"></a>
+      <a href="#chai" data-dot data-label="Chai Break" class="dot"></a>
+      <a href="#roast" data-dot data-label="Roast Box" class="dot"></a>
+      <a href="#meme" data-dot data-label="Meme Studio" class="dot"></a>
+      <a href="#finale" data-dot data-label="Reel Maker" class="dot"></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Toggle festive lo-fi music">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="music-text">Lo-Fi</span>
+      </button>
+      <button class="creator-chip" type="button" data-open-credit>
+        <span class="chip-avatar">AK</span>
+        <span class="chip-label">Crafted by Akash</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================= HERO ============================= -->
+    <section class="hero" id="hero">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="moon-glow"></div>
+        <div class="moon"></div>
+
+        <!-- string lights -->
+        <svg class="string-lights" viewBox="0 0 1440 170" preserveAspectRatio="none">
+          <path d="M-20 18 C 220 150, 440 150, 700 44 S 1180 130, 1460 22" fill="none" stroke="rgba(255,220,150,.35)" stroke-width="2"/>
+          <g class="bulbs">
+            <circle cx="95" cy="74" r="7" fill="#ffd66b"/><circle cx="200" cy="112" r="7" fill="#ff7b6b"/>
+            <circle cx="312" cy="129" r="7" fill="#7dffcf"/><circle cx="430" cy="125" r="7" fill="#ffd66b"/>
+            <circle cx="548" cy="101" r="7" fill="#ff9d7a"/><circle cx="663" cy="64" r="7" fill="#ffd66b"/>
+            <circle cx="782" cy="53" r="7" fill="#7dffcf"/><circle cx="900" cy="77" r="7" fill="#ff7b6b"/>
+            <circle cx="1017" cy="106" r="7" fill="#ffd66b"/><circle cx="1130" cy="112" r="7" fill="#ff9d7a"/>
+            <circle cx="1242" cy="88" r="7" fill="#7dffcf"/><circle cx="1350" cy="55" r="7" fill="#ffd66b"/>
+          </g>
+        </svg>
+
+        <!-- flying santa auto sleigh -->
+        <div class="santa-flight">
+          <svg viewBox="0 0 360 170" class="auto-svg">
+            <defs>
+              <linearGradient id="autoBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f7d04b"/><stop offset="1" stop-color="#d89b16"/>
+              </linearGradient>
+              <linearGradient id="autoTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#137a52"/><stop offset="1" stop-color="#075739"/>
+              </linearGradient>
+              <radialGradient id="headGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- sparkle trail -->
+            <g class="trail">
+              <circle cx="10" cy="96" r="4" fill="#ffe38a"/><circle cx="-14" cy="112" r="2.5" fill="#fff"/>
+              <circle cx="24" cy="126" r="3" fill="#ffb84d"/><circle cx="-28" cy="88" r="2" fill="#fff"/>
+            </g>
+
+            <!-- gifts at back -->
+            <g class="gifts">
+              <rect x="34" y="66" width="36" height="32" rx="4" fill="#c0392b"/>
+              <rect x="49" y="66" width="6" height="32" fill="#ffd66b"/>
+              <rect x="36" y="79" width="32" height="6" fill="#ffd66b"/>
+              <path d="M52 66 c-10 -12 -20 -6 -8 0 c12 -8 18 -8 8 0" fill="#ffd66b"/>
+              <rect x="22" y="84" width="28" height="24" rx="4" fill="#0e7a55"/>
+              <rect x="33" y="84" width="5" height="24" fill="#ffd66b"/>
+            </g>
+
+            <!-- body -->
+            <path d="M64 112 C 64 74, 96 56, 140 54 L 228 54 C 252 54, 268 70, 272 96 L 274 122 C 274 130, 266 134, 254 134 L 82 134 C 70 134, 64 128, 64 118 Z" fill="url(#autoBody)" stroke="#2b1c05" stroke-width="4" stroke-linejoin="round"/>
+            <!-- canopy -->
+            <path d="M88 62 C 110 34, 214 32, 240 58 L 238 74 C 200 64, 130 64, 92 78 Z" fill="url(#autoTop)" stroke="#2b1c05" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M104 46 C 140 36, 190 36, 224 48" fill="none" stroke="#ffd66b" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <!-- opening -->
+            <path d="M104 84 C 140 72, 196 72, 226 86 L 226 130 L 104 130 Z" fill="#0a2a1e" opacity=".88"/>
+            <path d="M104 84 C 140 72, 196 72, 226 86" fill="none" stroke="#2b1c05" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- santa inside -->
+            <g class="santa-driver">
+              <path d="M150 126 C 148 106, 160 96, 174 96 C 188 96, 198 106, 198 126 Z" fill="#c0392b"/>
+              <path d="M146 120 C 152 130, 194 130, 202 120 L 204 132 L 144 132 Z" fill="#f5f0e6"/>
+              <circle cx="174" cy="88" r="15" fill="#ffcfa8"/>
+              <path d="M158 94 C 156 112, 192 112, 190 94 C 184 104, 166 104, 158 94Z" fill="#fff" class="beard"/>
+              <path d="M155 74 L 186 68 L 190 84 C 178 76, 166 76, 158 84 Z" fill="#c0392b"/>
+              <circle cx="154" cy="77" r="9" fill="#fff"/>
+              <circle cx="150" cy="75" r="4.5" fill="#fff"/>
+              <path d="M185 62 C 196 54, 208 80, 200 88" fill="none" stroke="#c0392b" stroke-width="7" stroke-linecap="round" class="wave-arm"/>
+              <circle cx="201" cy="89" r="5" fill="#ffcfa8"/>
+              <circle cx="181" cy="86" r="2.2" fill="#1c120a"/><circle cx="168" cy="86" r="2.2" fill="#1c120a"/>
+              <circle cx="174" cy="93" r="2.8" fill="#ff8f7a"/>
+            </g>
+
+            <!-- front details -->
+            <path d="M228 96 C 244 96, 256 106, 258 122 L 228 122 Z" fill="#0e7a55" stroke="#2b1c05" stroke-width="3"/>
+            <circle cx="257" cy="108" r="15" fill="url(#headGlow)" class="headlight-glow"/>
+            <circle cx="256" cy="108" r="7" fill="#fff2a8" stroke="#2b1c05" stroke-width="2.5"/>
+            <rect x="96" y="136" width="150" height="9" rx="4.5" fill="#13231a"/>
+            <rect x="140" y="138" width="58" height="5" rx="2" fill="#ffd66b" opacity=".8"/>
+            <text x="169" y="142" text-anchor="middle" font-size="4.4" fill="#2b1c05" font-family="Poppins, sans-serif" font-weight="700">DESI SANTA</text>
+
+            <!-- wheels -->
+            <g class="wheel wheel-back" transform="translate(98 138)">
+              <circle r="23" fill="#0d1512" stroke="#d8a52a" stroke-width="4"/>
+              <circle r="10" fill="#d8a52a"/>
+              <g stroke="#f5e6b8" stroke-width="3" stroke-linecap="round">
+                <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
+                <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="11" y1="-11" x2="-11" y2="11"/>
+              </g>
+            </g>
+            <g class="wheel wheel-front" transform="translate(240 138)">
+              <circle r="23" fill="#0d1512" stroke="#d8a52a" stroke-width="4"/>
+              <circle r="10" fill="#d8a52a"/>
+              <g stroke="#f5e6b8" stroke-width="3" stroke-linecap="round">
+                <line x1="0" y1="-16" x2="0" y2="16"/><line x1="-16" y1="0" x2="16" y2="0"/>
+                <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="11" y1="-11" x2="-11" y2="11"/>
+              </g>
+            </g>
+
+            <!-- reindeer leading -->
+            <g class="reindeer" transform="translate(300 74)">
+              <path d="M6 24 C 10 12, 26 12, 32 22 L 44 18 L 42 28 L 32 32 C 24 42, 12 38, 6 24Z" fill="#8b5a2b"/>
+              <path d="M40 18 L 54 14 L 52 24 L 42 26Z" fill="#8b5a2b"/>
+              <circle cx="52" cy="18" r="2" fill="#ff5d4d"/>
+              <path d="M48 10 C 44 2, 52 2, 50 10 M 52 9 C 56 1, 60 6, 54 12" fill="none" stroke="#5b3a1a" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M10 28 L 6 44 M 22 34 L 20 46 M 30 30 L 34 42" stroke="#6e451e" stroke-width="4" stroke-linecap="round"/>
+              <path d="M32 22 C 48 26, 44 40, 38 44" fill="none" stroke="#e23b3b" stroke-width="2.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- mountains -->
+        <svg class="hero-mountains" viewBox="0 0 1440 420" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14483a"/><stop offset="1" stop-color="#07211a"/>
+            </linearGradient>
+            <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c3127"/><stop offset="1" stop-color="#03110c"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 320 L 160 210 L 280 280 L 430 150 L 560 260 L 720 170 L 850 280 L 1000 190 L 1140 270 L 1270 180 L 1440 300 L 1440 420 L 0 420 Z" fill="url(#mtnFar)" opacity=".85"/>
+          <path d="M430 150 L 480 196 L 450 190 L 430 214 L 406 190 L 376 196 Z" fill="#e8fff4" opacity=".65"/>
+          <path d="M1000 190 L 1046 228 L 1020 222 L 1000 246 L 978 222 L 954 228 Z" fill="#e8fff4" opacity=".55"/>
+          <path d="M720 170 L 768 212 L 740 206 L 720 230 L 698 206 L 672 212 Z" fill="#e8fff4" opacity=".5"/>
+          <path d="M0 420 L 0 350 C 140 300, 260 344, 400 322 C 540 300, 660 356, 820 330 C 980 304, 1100 362, 1260 328 C 1350 310, 1410 330, 1440 342 L 1440 420 Z" fill="url(#mtnNear)"/>
+        </svg>
+
+        <!-- desi village strip -->
+        <svg class="hero-village" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice">
+          <g fill="#04130e">
+            <!-- huts with lit windows -->
+            <path d="M80 150 L 80 108 L 128 82 L 176 108 L 176 150 Z"/>
+            <path d="M1020 150 L 1020 96 L 1052 70 L 1084 96 L 1084 150 Z"/>
+            <path d="M1200 150 L 1200 112 L 1260 80 L 1320 112 L 1320 150 Z"/>
+            <path d="M280 150 L 280 118 L 320 92 L 360 118 L 360 150 Z"/>
+            <path d="M620 150 L 620 104 L 660 74 L 700 104 L 700 150 Z"/>
+            <!-- church-ish / north pole tower -->
+            <path d="M880 150 L 880 84 L 898 60 L 916 84 L 916 150 Z"/>
+            <path d="M898 38 L 908 60 L 888 60 Z"/>
+          </g>
+          <g class="windows" fill="#ffcf5c">
+            <rect x="110" y="112" width="14" height="16" rx="2"/><rect x="132" y="112" width="14" height="16" rx="2"/>
+            <rect x="1042" y="108" width="12" height="14" rx="2"/>
+            <rect x="1244" y="110" width="14" height="16" rx="2"/>
+            <rect x="304" y="118" width="12" height="14" rx="2"/>
+            <rect x="644" y="106" width="14" height="16" rx="2"/>
+            <rect x="676" y="110" width="11" height="13" rx="2"/>
+            <circle cx="898" cy="96" r="7"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal-up"><span class="eyebrow-line"></span> An interactive desi holiday story <span class="eyebrow-line"></span></p>
+        <h1 class="hero-title" aria-label="A Very Desi Christmas">
+          <span class="title-line line-a">A Very</span>
+          <span class="title-line line-b">Desi <span class="title-glow">Christmas</span></span>
+        </h1>
+        <p class="hero-sub reveal-up delay-3">Snow on the Himalayas, marigold on the door, Santa stuck in traffic on the way — come scroll through the warmest, silliest desi Christmas ever told.</p>
+
+        <div class="hero-cta reveal-up delay-4">
+          <a href="#scanner" class="btn btn-gold" id="startBtn">
+            <span>Start the journey</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn btn-glass" type="button" data-open-credit>
+            <span>💌 Read Akash's note</span>
+          </button>
+        </div>
+
+        <div class="hero-meta reveal-up delay-5">
+          <div class="meta-item"><strong data-count="6">0</strong><span>animated chapters</span></div>
+          <div class="meta-sep"></div>
+          <div class="meta-item"><strong data-count="1">0</strong><span>custom reel to make</span></div>
+          <div class="meta-sep"></div>
+          <div class="meta-item"><strong>100%</strong><span>desi festive chaos</span></div>
+        </div>
+      </div>
+
+      <a href="#scanner" class="scroll-cue" aria-label="Scroll to chapter one">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="scroll-text">scroll karo</span>
+      </a>
+    </section>
+
+    <!-- ============================= CHAPTER 1 · SCANNER ============================= -->
+    <section class="chapter" id="scanner">
+      <div class="chapter-inner">
+        <header class="chapter-head" data-reveal>
+          <span class="chapter-tag"><i>01</i> The Good List</span>
+          <h2>Sharma Ji Ka Beta <span class="grad-text">Nice List Scanner</span></h2>
+          <p>Made some questionable choices this year? Step into the North Pole's desi AI unit and find out where your festive karma really stands.</p>
+        </header>
+
+        <div class="scanner-layout">
+          <form class="panel scan-form" id="scanForm" data-reveal="left" novalidate>
+            <div class="panel-label">Enter the scanner</div>
+            <label class="sr-only" for="scanName">Your name</label>
+            <div class="input-glow">
+              <input id="scanName" name="name" type="text" maxlength="34" autocomplete="off" placeholder="e.g. Rahul from Lucknow" />
+            </div>
+            <div class="name-chips" aria-label="Try a fun name">
+              <button type="button" class="name-chip" data-name="Sharma Ji's Beta">Sharma Ji's Beta</button>
+              <button type="button" class="name-chip" data-name="Rudolph Singh">Rudolph Singh</button>
+              <button type="button" class="name-chip" data-name="Aunty on WhatsApp">Aunty on WhatsApp</button>
+            </div>
+            <button class="btn btn-gold btn-wide" id="scanBtn" type="submit">
+              <span class="btn-label">Scan my festive karma</span>
+              <span class="btn-spark">✦</span>
+            </button>
+            <p class="microcopy">No Aadhaar. No OTP. Only mild festive judgment.</p>
+          </form>
+
+          <div class="panel scanner-device" id="scannerDevice" data-reveal="right">
+            <div class="device-bar">
+              <span class="device-led"></span>
+              <span>NORTH POLE · DESI AI UNIT</span>
+              <span class="device-status" id="scanStatus">STANDBY</span>
+            </div>
+            <div class="radar" id="radar">
+              <div class="radar-ring r1"></div>
+              <div class="radar-ring r2"></div>
+              <div class="radar-ring r3"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-blip b1"></div>
+              <div class="radar-blip b2"></div>
+              <div class="radar-blip b3"></div>
+              <div class="radar-core">🎅</div>
+              <div class="scan-beam"></div>
+            </div>
+            <div class="scan-status-text" id="scanStatusText">Awaiting a mortal name…</div>
+
+            <div class="scan-result" id="scanResult" hidden>
+              <div class="result-stamp" id="resultStamp">NICE ✓</div>
+              <p class="result-for">Karma report for</p>
+              <h3 class="result-name" id="resultName">—</h3>
+              <p class="result-title" id="resultTitle">—</p>
+              <div class="result-metrics">
+                <div class="metric">
+                  <div class="metric-top"><span>Nice score</span><strong id="niceScore">0%</strong></div>
+                  <div class="bar-track"><span class="bar-fill gold" id="niceBar"></span></div>
+                </div>
+                <div class="metric">
+                  <div class="metric-top"><span>Sharma Ji's beta benchmark</span><strong>99.9%</strong></div>
+                  <div class="bar-track"><span class="bar-fill teal" style="width:99.9%"></span></div>
+                </div>
+              </div>
+              <div class="result-foot">
+                <span>India rank: <strong id="resultRank">#0</strong></span>
+                <span id="resultQuip">—</span>
+              </div>
+              <button class="btn btn-small btn-gold" type="button" id="scanShareBtn">Share my verdict on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CHAPTER 2 · POLL ============================= -->
+    <section class="chapter" id="poll">
+      <div class="chapter-inner">
+        <header class="chapter-head" data-reveal>
+          <span class="chapter-tag"><i>02</i> Family Group Chat</span>
+          <h2>The Great Desi <span class="grad-text">Holiday Wrapped</span></h2>
+          <p>Every Indian family has the same Christmas WhatsApp group. Same drama. Same plum cake. Same "beta, when are you coming home?" Vote and find out if your family is normal (they're not).</p>
+        </header>
+
+        <div class="poll-layout">
+          <div class="phone reveal-left" data-reveal="left" id="chatPhone">
+            <div class="phone-notch"></div>
+            <div class="chat-head">
+              <div class="chat-avatar">🎄</div>
+              <div>
+                <strong>Humara Family ❤️</strong>
+                <span>12 members · 4 typing…</span>
+              </div>
+              <span class="chat-dots">⋮</span>
+            </div>
+            <div class="chat-body" id="chatBody">
+              <div class="bubble in" style="--d:.1s"><b>Mummy</b> Beta, dinner at 8. Come by 7:30. 🍛</div>
+              <div class="bubble in" style="--d:.7s"><b>Papa</b> Sharma ji's son made 2 kg plum cake. From scratch. 😐</div>
+              <div class="bubble out" style="--d:1.3s">Guys, the cake I kept in the fridge is GONE 😭</div>
+              <div class="bubble in" style="--d:1.9s"><b>Chachi</b> We only had "one bite" each. 😇</div>
+              <div class="bubble out" style="--d:2.5s">There were 6 of you. "One bite" each??</div>
+              <div class="bubble in poll-bubble" style="--d:3.1s">📊 <b>POLL</b> · Who ate the plum cake before midnight?</div>
+            </div>
+            <div class="chat-input">
+              <span>Message…</span>
+              <span class="chat-send">➤</span>
+            </div>
+          </div>
+
+          <div class="panel poll-panel" data-reveal="right">
+            <div class="poll-live"><span class="live-dot"></span> 2,847 families voted</div>
+            <h3 id="pollQuestion">Who demolished the Christmas plum cake before midnight?</h3>
+            <div class="poll-options" id="pollOptions">
+              <button class="poll-option" type="button" data-base="42" data-label="Uncle who 'just took one bite'">
+                <span class="poll-emoji">😤</span>
+                <span class="poll-text">Uncle who "just took one bite"</span>
+                <span class="poll-pct">42%</span>
+                <span class="poll-bar"><i></i></span>
+              </button>
+              <button class="poll-option" type="button" data-base="27" data-label="Innocent-looking labrador">
+                <span class="poll-emoji">🐶</span>
+                <span class="poll-text">Innocent-looking labrador</span>
+                <span class="poll-pct">27%</span>
+                <span class="poll-bar"><i></i></span>
+              </button>
+              <button class="poll-option" type="button" data-base="31" data-label="Papa with 2 AM chai">
+                <span class="poll-emoji">🌙</span>
+                <span class="poll-text">Papa with 2 AM chai</span>
+                <span class="poll-pct">31%</span>
+                <span class="poll-bar"><i></i></span>
+              </button>
+            </div>
+            <p class="poll-hint" id="pollHint">Tap your suspect. The family group will never know. 🤫</p>
+            <div class="poll-reaction" id="pollReaction" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CHAPTER 3 · CHAI BREAK ============================= -->
+    <section class="chapter" id="chai">
+      <div class="chai-card" data-reveal>
+        <div class="chai-copy">
+          <span class="chapter-tag"><i>03</i> Magical Intermission</span>
+          <h2>Santa's Roadside <span class="grad-text">Chai Break</span> ☕</h2>
+          <p>Even Santa can't fly on an empty stomach. Somewhere on the highway to Delhi, the sleigh is parked next to a chai tapri. The reindeer are on a chai-and-pakoda break, and the North Pole delivery dashboard can wait.</p>
+          <div class="chai-quote-wrap">
+            <span class="quote-mark">“</span>
+            <p class="chai-quote" id="chaiQuote">Bhaiya, adrak extra daalna. Delivery abhi 4 ghante late hai anyway.</p>
+            <span class="quote-by">— Santa Claus, currently stuck in traffic</span>
+          </div>
+          <div class="chai-badges">
+            <span>🫖 Cutting chai</span><span>🧅 Onion pakoda</span><span>🛺 Auto parking only</span>
+          </div>
+        </div>
+
+        <div class="chai-scene" aria-hidden="true">
+          <svg viewBox="0 0 760 520" class="chai-svg">
+            <defs>
+              <linearGradient id="chaiSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0a2c2b"/><stop offset=".6" stop-color="#0c2d22"/><stop offset="1" stop-color="#051711"/>
+              </linearGradient>
+              <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ffd97a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="stallGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7a3b12"/><stop offset="1" stop-color="#341508"/>
+              </linearGradient>
+              <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0b241b"/><stop offset="1" stop-color="#03100b"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="760" height="520" fill="url(#chaiSky)"/>
+            <!-- stars -->
+            <g fill="#fff" opacity=".75">
+              <circle cx="60" cy="50" r="1.6"/><circle cx="150" cy="90" r="1.2"/><circle cx="300" cy="40" r="1.7"/>
+              <circle cx="470" cy="70" r="1.3"/><circle cx="620" cy="46" r="1.8"/><circle cx="710" cy="120" r="1.2"/>
+              <circle cx="400" cy="110" r="1"/><circle cx="220" cy="150" r="1.1"/>
+            </g>
+            <!-- moon -->
+            <circle cx="640" cy="96" r="42" fill="#f7e8b8" opacity=".18"/>
+            <circle cx="640" cy="96" r="28" fill="#f7e8b8"/>
+            <circle cx="630" cy="88" r="5" fill="#e6d39f" opacity=".6"/><circle cx="650" cy="102" r="3.5" fill="#e6d39f" opacity=".6"/>
+
+            <!-- distant hills -->
+            <path d="M0 330 C 120 270, 200 300, 310 270 C 420 240, 520 300, 620 278 C 690 264, 730 286, 760 300 L 760 520 L 0 520Z" fill="#072019"/>
+            <!-- ground -->
+            <rect y="380" width="760" height="140" fill="url(#groundGrad)"/>
+            <path d="M0 400 C 180 384, 420 420, 760 392 L 760 520 L 0 520Z" fill="#061a12"/>
+
+            <!-- christmas tree left -->
+            <g class="tree" transform="translate(76 246)">
+              <rect x="36" y="128" width="12" height="36" rx="3" fill="#5a3a1e"/>
+              <path d="M42 6 L 86 74 L 64 74 L 100 130 L -16 130 L 20 74 L -2 74 Z" fill="#0f5d3d"/>
+              <path d="M42 6 L 86 74 L 64 74 L 100 130 L 42 130 Z" fill="#0c4d32"/>
+              <g class="tree-lights">
+                <circle cx="18" cy="110" r="5" fill="#ffd66b"/><circle cx="56" cy="92" r="5" fill="#ff7b6b"/>
+                <circle cx="38" cy="122" r="4" fill="#8affd6"/><circle cx="76" cy="116" r="5" fill="#ffd66b"/>
+                <circle cx="42" cy="54" r="4.5" fill="#ff9d7a"/><circle cx="28" cy="80" r="4" fill="#ffd66b"/>
+              </g>
+              <path d="M42 6 L 42 -12 M42 -12 l-10 -6 M42 -12 l10 -6" stroke="#ffd66b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M24 -10 L 34 -6 L 30 -22 Z" fill="#ffd66b"/><path d="M60 -10 L 50 -6 L 54 -22 Z" fill="#ffd66b"/>
+              <circle cx="42" cy="-4" r="4" fill="#ff7b6b"/>
+            </g>
+
+            <!-- chai stall -->
+            <g class="stall" transform="translate(210 170)">
+              <circle cx="170" cy="86" r="180" fill="url(#lampGlow)" class="stall-glow"/>
+              <!-- back board -->
+              <rect x="20" y="34" width="300" height="176" rx="10" fill="url(#stallGlow)" stroke="#b56a2a" stroke-width="4"/>
+              <!-- roof -->
+              <path d="M0 40 L 62 0 L 278 0 L 340 40 Z" fill="#7e2d1f" stroke="#3a130b" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M22 32 L 70 6 L 270 6 L 318 32" fill="none" stroke="#ffd66b" stroke-width="3" opacity=".5"/>
+              <!-- marigold toran -->
+              <g class="toran" fill="#ffb233">
+                <circle cx="48" cy="46" r="7"/><circle cx="74" cy="54" r="7"/><circle cx="102" cy="49" r="7"/>
+                <circle cx="130" cy="55" r="7"/><circle cx="158" cy="49" r="7"/><circle cx="186" cy="55" r="7"/>
+                <circle cx="214" cy="49" r="7"/><circle cx="242" cy="55" r="7"/><circle cx="270" cy="49" r="7"/>
+                <circle cx="296" cy="44" r="7"/>
+              </g>
+              <!-- sign -->
+              <rect x="84" y="62" width="226" height="46" rx="10" fill="#f7d98b" stroke="#6b3a12" stroke-width="4"/>
+              <text x="197" y="93" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="20" fill="#6b2a12">SHARMA CHAI TAPRI</text>
+              <text x="197" y="146" text-anchor="middle" font-family="'Caveat', cursive" font-size="21" fill="#ffe6b0" opacity=".85">garam chai · pakode · gossip</text>
+
+              <!-- counter -->
+              <rect x="8" y="168" width="324" height="24" rx="6" fill="#6b3a1d" stroke="#3a1c0c" stroke-width="4"/>
+              <rect x="30" y="192" width="280" height="46" rx="4" fill="#4a2511" stroke="#2e1509" stroke-width="4"/>
+              <rect x="74" y="204" width="192" height="22" rx="4" fill="#2a1208"/>
+
+              <!-- kettle -->
+              <g class="kettle" transform="translate(18 110)">
+                <ellipse cx="42" cy="54" rx="42" ry="12" fill="#3a1c0c" opacity=".55"/>
+                <path d="M12 42 C 8 16, 30 8, 42 8 C 54 8, 76 16, 72 42 C 68 56, 16 56, 12 42Z" fill="#c98a45" stroke="#3a1c0c" stroke-width="3.5"/>
+                <path d="M18 24 C 20 14, 30 11, 38 11" fill="none" stroke="#ffe6b0" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+                <path d="M12 30 C -8 28, -6 44, 12 42" fill="none" stroke="#3a1c0c" stroke-width="4" stroke-linecap="round"/>
+                <path d="M72 28 C 88 26, 88 40, 72 38" fill="none" stroke="#3a1c0c" stroke-width="4" stroke-linecap="round"/>
+                <rect x="34" y="2" width="16" height="8" rx="4" fill="#3a1c0c"/>
+                <circle cx="42" cy="0" r="5" fill="#3a1c0c"/>
+              </g>
+              <!-- steam -->
+              <g class="steam" fill="none" stroke="#fff3d1" stroke-width="5" stroke-linecap="round" opacity=".72">
+                <path d="M64 100 C 52 80, 78 68, 66 48" class="steam-path s1"/>
+                <path d="M80 96 C 94 74, 70 62, 84 38" class="steam-path s2"/>
+                <path d="M94 102 C 84 84, 104 72, 96 56" class="steam-path s3"/>
+              </g>
+
+              <!-- kulhad cups -->
+              <g transform="translate(276 136)">
+                <path d="M0 14 L 30 14 L 26 38 C 24 44, 6 44, 4 38 Z" fill="#b56a3a" stroke="#5d3215" stroke-width="3"/>
+                <ellipse cx="15" cy="14" rx="15" ry="5" fill="#7a3f1b"/>
+                <ellipse cx="15" cy="14" rx="11" ry="3.4" fill="#e7b77a"/>
+                <path d="M4 22 L 26 22" stroke="#7a3f1b" stroke-width="2" opacity=".6"/>
+              </g>
+              <g class="steam small" fill="none" stroke="#fff3d1" stroke-width="3.4" stroke-linecap="round" opacity=".65">
+                <path d="M291 128 C 286 122, 296 119, 292 113" class="steam-path s2"/>
+                <path d="M299 128 C 304 122, 295 119, 299 114" class="steam-path s1"/>
+              </g>
+
+              <!-- hanging bulb -->
+              <line x1="172" y1="44" x2="172" y2="64" stroke="#2d1a0c" stroke-width="2"/>
+              <circle cx="172" cy="72" r="24" fill="url(#lampGlow)"/>
+              <circle cx="172" cy="72" r="9" fill="#fff0a8" stroke="#a3741f" stroke-width="2"/>
+              <!-- kandil lantern -->
+              <g class="kandil-swing" transform="translate(322 36)">
+                <line x1="0" y1="-36" x2="0" y2="0" stroke="#ffd66b" stroke-width="2"/>
+                <path d="M-18 0 L 18 0 L 24 26 L 10 50 L -10 50 L -24 26 Z" fill="#c0392b" stroke="#ffd66b" stroke-width="3"/>
+                <path d="M-14 12 L 14 12 M-18 26 L 18 26" stroke="#ffd66b" stroke-width="2" opacity=".75"/>
+                <circle cx="0" cy="26" r="26" fill="url(#lampGlow)" class="lantern-glow"/>
+                <path d="M-6 50 L 6 50 M-8 56 L 8 56" stroke="#ffd66b" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- santa sitting on bench -->
+            <g class="santa-sit" transform="translate(524 314)">
+              <!-- bench -->
+              <rect x="-76" y="84" width="190" height="14" rx="6" fill="#6b3f1f"/>
+              <rect x="-64" y="96" width="12" height="42" fill="#44260f"/>
+              <rect x="74" y="96" width="12" height="42" fill="#44260f"/>
+              <rect x="-76" y="44" width="190" height="10" rx="5" fill="#6b3f1f"/>
+              <!-- santa body -->
+              <path d="M-30 40 C -34 -8, 26 -12, 30 40 Z" fill="#c0392b"/>
+              <rect x="-32" y="42" width="64" height="14" rx="7" fill="#1b1b1b"/>
+              <rect x="-7" y="42" width="14" height="14" fill="#ffd66b"/>
+              <!-- legs -->
+              <path d="M-20 54 L -36 88 L -12 90 L 2 56 Z" fill="#c0392b"/>
+              <path d="M10 54 L 20 88 L 44 88 L 34 54 Z" fill="#a82c22"/>
+              <path d="M-40 84 C -52 86, -52 98, -36 98 L -10 98 L -10 86 Z" fill="#1b1b1b"/>
+              <path d="M20 84 L 48 84 C 58 86, 56 98, 44 98 L 20 98 Z" fill="#1b1b1b"/>
+              <!-- arm holding chai -->
+              <path d="M-28 8 C -52 14, -50 36, -34 40" fill="none" stroke="#c0392b" stroke-width="16" stroke-linecap="round"/>
+              <circle cx="-34" cy="42" r="9" fill="#ffcfa8"/>
+              <g class="kulhad" transform="translate(-46 30)">
+                <path d="M0 10 L 20 10 L 17 28 C 16 33, 4 33, 3 28 Z" fill="#b56a3a" stroke="#5d3215" stroke-width="2.5"/>
+                <ellipse cx="10" cy="10" rx="10" ry="3.6" fill="#e7b77a"/>
+              </g>
+              <g class="steam small">
+                <path d="M-30 26 C -36 16, -24 10, -30 0" fill="none" stroke="#fff3d1" stroke-width="3" stroke-linecap="round" opacity=".7" class="steam-path s1"/>
+              </g>
+              <!-- head -->
+              <circle cx="0" cy="-30" r="26" fill="#ffcfa8"/>
+              <!-- beard -->
+              <path d="M-26 -22 C -34 10, -18 28, 0 30 C 18 28, 34 10, 26 -22 C 16 -4, -16 -4, -26 -22Z" fill="#fff"/>
+              <path d="M-12 -4 C -6 2, 6 2, 12 -4" fill="none" stroke="#e6dcd0" stroke-width="2" stroke-linecap="round"/>
+              <!-- eyes & nose -->
+              <circle cx="-9" cy="-30" r="3.2" fill="#1c120a"/><circle cx="9" cy="-30" r="3.2" fill="#1c120a"/>
+              <circle cx="-5" cy="-27" r="1" fill="#fff"/><circle cx="13" cy="-27" r="1" fill="#fff"/>
+              <circle cx="0" cy="-22" r="6" fill="#ff9d84"/>
+              <path d="M-8 -12 C -3 -7, 3 -7, 8 -12" fill="none" stroke="#7a2d20" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- hat -->
+              <path d="M-28 -46 L 26 -52 L 16 -74 C 2 -88, -18 -80, -24 -62 Z" fill="#c0392b"/>
+              <path d="M-30 -44 C -8 -50, 12 -52, 28 -50 L 28 -58 C 12 -60, -10 -56, -28 -52 Z" fill="#fff5e8"/>
+              <circle cx="20" cy="-78" r="9" fill="#fff5e8"/>
+            </g>
+
+            <!-- auto driving by -->
+            <g class="chai-auto">
+              <g transform="translate(0 446)">
+                <ellipse cx="74" cy="26" rx="70" ry="8" fill="#000" opacity=".35"/>
+                <path d="M30 26 C 26 2, 44 -18, 74 -18 L 118 -18 C 134 -18, 146 -8, 148 8 L 148 22 C 148 28, 142 30, 134 30 L 40 30 C 32 30, 30 30, 30 26Z" fill="#e0b02f" stroke="#231805" stroke-width="3"/>
+                <path d="M52 -14 C 64 -34, 118 -34, 132 -14 L 128 -2 C 110 -8, 74 -8, 56 0Z" fill="#0e7a55" stroke="#231805" stroke-width="3"/>
+                <circle cx="56" cy="30" r="13" fill="#0d1512" stroke="#d8a52a" stroke-width="3"/>
+                <circle cx="126" cy="30" r="13" fill="#0d1512" stroke="#d8a52a" stroke-width="3"/>
+                <circle cx="57" cy="4" r="7" fill="#ffcfa8"/>
+                <path d="M50 4 L 62 -4 L 64 6 Z" fill="#c0392b"/>
+                <circle cx="148" cy="8" r="5" fill="#fff2a8"/>
+              </g>
+            </g>
+          </svg>
+          <div class="chai-caption">Somewhere between the North Pole and NCR…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CHAPTER 4 · ROAST BOX ============================= -->
+    <section class="chapter" id="roast">
+      <div class="chapter-inner">
+        <header class="chapter-head" data-reveal>
+          <span class="chapter-tag"><i>04</i> Secret Santa Mailbox</span>
+          <h2>The Desi <span class="grad-text">Roast &amp; Compliment</span> Box 💌</h2>
+          <p>Full of aunties who roast you with love and cousins who compliment you sarcastically. Drop your own note into the box — anonymous or signed, savage or sweet.</p>
+        </header>
+
+        <div class="roast-layout">
+          <form class="panel roast-form" id="roastForm" data-reveal="left">
+            <div class="mailbox-art" aria-hidden="true">
+              <div class="mailbox-flag"></div>
+              <div class="mailbox-body"><span class="mailbox-slot"></span><span class="mailbox-heart">💌</span></div>
+              <div class="mailbox-post"></div>
+            </div>
+            <label for="roastFrom">Who's sending?</label>
+            <input id="roastFrom" type="text" maxlength="26" placeholder="Sharma Aunty / Anonymous" />
+            <label for="roastText">Your roast or compliment</label>
+            <textarea id="roastText" rows="3" maxlength="170" placeholder="Beta, you're so sweet… mostly to the Gulab Jamun." required></textarea>
+            <button class="btn btn-gold btn-wide" type="submit"><span>Drop it in the box</span><span>💌</span></button>
+            <p class="microcopy">Tips: Hinglish works best. So does brutal honesty.</p>
+          </form>
+
+          <div class="roast-wall" id="roastWall" data-reveal="right" aria-live="polite">
+            <!-- cards injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CHAPTER 5 · MEME STUDIO ============================= -->
+    <section class="chapter" id="meme">
+      <div class="chapter-inner">
+        <header class="chapter-head" data-reveal>
+          <span class="chapter-tag"><i>05</i> Desi Meme Studio</span>
+          <h2>The <span class="grad-text">Kandil &amp; Meme</span> Maker 🏮</h2>
+          <p>You're not just scrolling — you're creating. Pick a desi Christmas template, type your own punchline, choose your kandil glow and download a meme fit for every family group.</p>
+        </header>
+
+        <div class="studio-layout">
+          <div class="panel studio-controls" data-reveal="left">
+            <div class="field-title">Pick a template</div>
+            <div class="template-row" id="templateRow">
+              <button type="button" class="template-btn is-active" data-template="auto">
+                <span class="template-emoji">🛺</span><span>Santa's Auto</span>
+              </button>
+              <button type="button" class="template-btn" data-template="nehru">
+                <span class="template-emoji">🦌</span><span>Nehru Jacket Deer</span>
+              </button>
+              <button type="button" class="template-btn" data-template="chai">
+                <span class="template-emoji">🫖</span><span>Chai &amp; Pakoda</span>
+              </button>
+            </div>
+
+            <label class="field-title" for="memeCaption">Your punchline</label>
+            <textarea id="memeCaption" class="studio-input" rows="3" maxlength="110">When Santa gets stuck in Mumbai local traffic on Dec 24…</textarea>
+
+            <div class="field-title">Kandil glow</div>
+            <div class="swatch-row" id="glowRow">
+              <button type="button" class="swatch is-active" data-glow="amber" style="--c:#ffb347" aria-label="Amber glow"></button>
+              <button type="button" class="swatch" data-glow="emerald" style="--c:#38f5b0" aria-label="Emerald glow"></button>
+              <button type="button" class="swatch" data-glow="rose" style="--c:#ff5d7a" aria-label="Rose glow"></button>
+              <button type="button" class="swatch" data-glow="violet" style="--c:#b886ff" aria-label="Violet glow"></button>
+            </div>
+
+            <button class="btn btn-gold btn-wide" id="downloadMemeBtn" type="button"><span>Download this meme</span><span>↓</span></button>
+            <button class="btn btn-glass btn-wide" id="shareMemeBtn" type="button"><span>Share on WhatsApp</span><span>↗</span></button>
+          </div>
+
+          <div class="canvas-stage" data-reveal="right">
+            <div class="canvas-frame">
+              <canvas id="memeCanvas" width="720" height="900" aria-label="Animated desi Christmas meme preview"></canvas>
+            </div>
+            <p class="canvas-note">✨ live canvas — your meme is animated &amp; snowing</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CHAPTER 6 · FINALE ============================= -->
+    <section class="chapter chapter-finale" id="finale">
+      <div class="chapter-inner finale-inner">
+        <header class="chapter-head wide" data-reveal>
+          <span class="chapter-tag"><i>06</i> Grand Finale</span>
+          <h2>Your Own <span class="grad-text">Desi Christmas Reel</span> 🎬</h2>
+          <p>Last stop: become the star of the story. Pick a backdrop, write your wish, add your tags — then download the story card or record a real animated video reel to send to your people.</p>
+        </header>
+
+        <div class="finale-layout">
+          <!-- canvas preview -->
+          <div class="finale-preview" data-reveal="left">
+            <div class="canvas-frame reel-frame" id="reelFrame">
+              <canvas id="finaleCanvas" width="540" height="960" aria-label="Your custom animated Christmas reel preview"></canvas>
+              <div class="rec-overlay" id="recOverlay" hidden>
+                <span class="rec-dot"></span>
+                <span id="recText">Recording your reel… 0%</span>
+                <div class="rec-bar"><i id="recBar"></i></div>
+              </div>
+            </div>
+            <p class="canvas-note">9:16 story format · plays on loop above</p>
+          </div>
+
+          <!-- controls -->
+          <div class="panel finale-controls" data-reveal="right">
+            <div class="field-title">Choose your backdrop</div>
+            <div class="themes-row" id="themesRow">
+              <button type="button" class="theme-btn is-active" data-theme="delhi">
+                <span class="theme-swatch sw-delhi"></span><span>Delhi Fog</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="mumbai">
+                <span class="theme-swatch sw-mumbai"></span><span>Mumbai Neon</span>
+              </button>
+              <button type="button" class="theme-btn" data-theme="kashmir">
+                <span class="theme-swatch sw-kashmir"></span><span>Kashmir Snow</span>
+              </button>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <label class="field-title" for="reelTo">To</label>
+                <input id="reelTo" class="studio-input" type="text" maxlength="20" value="Everyone" />
+              </div>
+              <div>
+                <label class="field-title" for="reelFrom">From</label>
+                <input id="reelFrom" class="studio-input" type="text" maxlength="20" value="Your Name" />
+              </div>
+            </div>
+
+            <label class="field-title" for="reelMsg">Your Christmas wish</label>
+            <textarea id="reelMsg" class="studio-input" rows="2" maxlength="120">May your days be merry, your chai strong, and your relatives' questions far away. 🎄</textarea>
+
+            <label class="field-title" for="reelTag">Hashtag / tag</label>
+            <input id="reelTag" class="studio-input" type="text" maxlength="24" value="#DesiXmas2026" />
+
+            <div class="finale-actions">
+              <button class="btn btn-gold btn-wide" id="recordBtn" type="button">
+                <span>🎬 Record my animated reel</span>
+              </button>
+              <div class="two-col">
+                <button class="btn btn-glass" id="downloadPngBtn" type="button"><span>⬇ Story card PNG</span></button>
+                <button class="btn btn-glass" id="shareReelBtn" type="button"><span>💬 Share on WhatsApp</span></button>
+              </div>
+            </div>
+            <p class="microcopy">The reel records right in your browser (6 seconds, .webm). Chrome / Edge / Firefox recommended.</p>
+          </div>
+        </div>
+
+        <!-- share finale -->
+        <div class="share-strip" data-reveal>
+          <div class="share-copy">
+            <h3>Made a smile? Pass it on. 🎁</h3>
+            <p>Send this little Christmas world to your friends, relatives and that one group chat that only forwards good mornings.</p>
+          </div>
+          <div class="share-actions">
+            <button class="share-btn wa" id="shareSiteWa" type="button">💬 WhatsApp</button>
+            <button class="share-btn native" id="shareSiteNative" type="button">✨ Share</button>
+            <button class="share-btn copy" id="copyLinkBtn" type="button">🔗 Copy link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="footer-note" data-reveal>
+      <div class="footer-avatar">AK</div>
+      <p class="footer-hand">“Merry Christmas, from my code editor to your heart.”</p>
+      <p class="footer-text">Wishing you and your family a season full of warmth, laughter, tiffin sweets and zero unsolicited shaadi questions. Thank you for scrolling all the way down here. 🎄</p>
+      <p class="footer-sign">— Akash Kumar Singh</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/akash-kumar-singh-49a762386/" target="_blank" rel="noopener noreferrer" class="social link-in">in · LinkedIn</a>
+        <a href="https://www.instagram.com/__akash__4737__/" target="_blank" rel="noopener noreferrer" class="social link-ig">◎ Instagram</a>
+      </div>
+      <p class="footer-ask">If this made you smile, please share it with your friends, relatives &amp; circles. It would mean the world. 💛</p>
+    </div>
+    <p class="footer-fine">© 2026 · Hand-coded with ❤️, chai &amp; a lot of fairy lights.</p>
+  </footer>
+
+  <!-- floating creator badge -->
+  <button class="corner-badge" type="button" data-open-credit aria-label="Read a note from Akash Kumar Singh, the creator">
+    <span class="corner-glow"></span>
+    <span class="corner-avatar">AK</span>
+    <span class="corner-text"><strong>Crafted by Akash</strong><small>tap for a sweet note 💌</small></span>
+  </button>
+
+  <!-- creator modal -->
+  <div class="modal-backdrop" id="creditModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="creditTitle">
+      <button class="modal-close" id="creditClose" type="button" aria-label="Close note">✕</button>
+      <div class="modal-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="modal-avatar">AK</div>
+      <span class="modal-kicker">A small note from the creator</span>
+      <h3 id="creditTitle">Hey, I'm Akash 👋</h3>
+      <div class="modal-note">
+        <p>I built this little corner of the internet to make your Christmas a bit brighter. Hope it made you smile, maybe even laugh a little.</p>
+        <p><strong>Wishing you a very Merry Christmas!</strong> May your year ahead be full of good health, warm chai, loud laughter, and dreams that actually come true. 🎄✨</p>
+      </div>
+      <div class="modal-socials">
+        <a href="https://www.linkedin.com/in/akash-kumar-singh-49a762386/" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">in · LinkedIn</a>
+        <a href="https://www.instagram.com/__akash__4737__/" target="_blank" rel="noopener noreferrer" class="btn btn-insta">◎ Instagram</a>
+      </div>
+      <p class="modal-ask">One tiny ask: if you enjoyed this, share it with your friends, relatives and circles. <em>It really makes my day.</em> 💛</p>
+      <button class="btn btn-gold btn-wide modal-share" id="modalShareBtn" type="button">Share this experience ✨</button>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="core.js"></script>
+  <script src="music.js"></script>
+  <script src="story.js"></script>
+  <script src="meme.js"></script>
+  <script src="finale.js"></script>
+</body>
+</html>
