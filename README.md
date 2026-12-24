@@ -4,6 +4,8 @@ An interactive, fully animated desi-Christmas experience — six chapters of fes
 
 Hand-coded with vanilla HTML, CSS and JavaScript. **No frameworks, no CDN, no build step, no dependencies.**
 
+**🔗 Live:** https://akashk4935g.github.io/desi-christmas/
+
 ## ✨ What's inside
 
 | Chapter | What happens |
